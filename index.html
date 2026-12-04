@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#641F2B" />
+  <title>Mugili Engagement — Akhila &amp; Aniketh | 4 January 2027</title>
+  <meta
+    name="description"
+    content="With great joy, the Mugili family invites you to celebrate the engagement of Akhila and Aniketh on 4 January 2027 at 11:00 AM IST in Yeddur Potpaly (B), Nirmal, Telangana."
+  />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mugili Engagement — Akhila ♥ Aniketh" />
+  <meta
+    property="og:description"
+    content="Join us in celebrating the engagement of Akhila & Aniketh on 4 January 2027 at 11:00 AM IST · Yeddur Potpaly (B), Nirmal, Telangana."
+  />
+  <meta property="og:image" content="assets/images/akhila-aniketh-illustration.png" />
+
+  <!-- Inline Golden Lotus Favicon (prevents 404 for /favicon.ico) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23641F2B' stroke='%23BD9550' stroke-width='3'/%3E%3Cpath d='M32 14c5 9 9 16 9 23a9 9 0 1 1-18 0c0-7 4-14 9-23z' fill='%23BD9550'/%3E%3Cpath d='M18 35c5 0 9 4 11 9-6 0-11-3-11-9zm28 0c-5 0-9 4-11 9 6 0 11-3 11-9z' fill='%23FFF8E9' opacity='.9'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Cormorant Garamond, Noto Serif Telugu, DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Noto+Serif+Telugu:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="curtain-locked">
+  <!-- Subtle Floating Jasmine & Marigold Petals Canvas -->
+  <canvas id="petal-canvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Controls (Positioned cleanly without overlap) -->
+  <div class="floating-top-controls" role="region" aria-label="Language selection">
+    <div class="lang-switcher" role="group" aria-label="Switch language">
+      <button
+        type="button"
+        id="lang-en"
+        class="lang-btn is-active"
+        data-lang="en"
+        aria-pressed="true"
+      >
+        English
+      </button>
+      <button
+        type="button"
+        id="lang-te"
+        class="lang-btn"
+        data-lang="te"
+        aria-pressed="false"
+      >
+        తెలుగు
+      </button>
+    </div>
+  </div>
+
+  <div class="floating-bottom-controls">
+    <button
+      type="button"
+      id="music-toggle"
+      class="music-pill"
+      aria-pressed="false"
+      aria-label="Play traditional background music"
+    >
+      <span class="music-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </span>
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="music-status-text" class="music-label" data-i18n="musicPaused">Play Music</span>
+    </button>
+  </div>
+
+  <!-- Non-intrusive Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Hidden Audio Element (loaded on user interaction to avoid pre-interaction requests/errors) -->
+  <audio id="bg-music" loop preload="none"></audio>
+
+  <!-- =========================================================
+       OPENING CURTAIN ANIMATION OVERLAY
+       ========================================================= -->
+  <div
+    id="curtain-overlay"
+    class="curtain-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="curtain-title"
+  >
+    <!-- Top Mango Leaf Toran & Brass Bells Decoration -->
+    <div class="curtain-toran" aria-hidden="true">
+      <svg
+        class="toran-svg"
+        viewBox="0 0 1200 175"
+        preserveAspectRatio="xMidYMin slice"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="mangoLeafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4A7750" />
+            <stop offset="100%" stop-color="#2B492F" />
+          </linearGradient>
+          <linearGradient id="brassBellGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E5C583" />
+            <stop offset="55%" stop-color="#BD9550" />
+            <stop offset="100%" stop-color="#8A672C" />
+          </linearGradient>
+        </defs>
+
+        <!-- Ornamental Gold Garland Rope -->
+        <path
+          d="M0,18 Q150,48 300,20 T600,22 T900,20 T1200,18"
+          fill="none"
+          stroke="#BD9550"
+          stroke-width="4"
+        />
+        <path
+          d="M0,12 L1200,12"
+          fill="none"
+          stroke="#8A672C"
+          stroke-width="6"
+        />
+
+        <!-- Mango Leaves Across the Toran -->
+        <g fill="url(#mangoLeafGrad)" stroke="#233D27" stroke-width="1">
+          <path d="M55,22 C42,58 42,96 55,118 C68,96 68,58 55,22 Z" />
+          <path d="M105,28 C92,64 92,102 105,124 C118,102 118,64 105,28 Z" />
+          <path d="M155,34 C142,70 142,108 155,130 C168,108 168,70 155,34 Z" />
+          <path d="M205,34 C192,70 192,108 205,130 C218,108 218,70 205,34 Z" />
+          <path d="M255,28 C242,64 242,102 255,124 C268,102 268,64 255,28 Z" />
+
+          <path d="M355,24 C342,60 342,98 355,120 C368,98 368,60 355,24 Z" />
+          <path d="M405,30 C392,66 392,104 405,126 C418,104 418,66 405,30 Z" />
+          <path d="M455,34 C442,70 442,108 455,130 C468,108 468,70 455,34 Z" />
+          <path d="M505,34 C492,70 492,108 505,130 C518,108 518,70 505,34 Z" />
+          <path d="M555,28 C542,64 542,102 555,124 C568,102 568,64 555,28 Z" />
+
+          <path d="M645,28 C632,64 632,102 645,124 C658,102 658,64 645,28 Z" />
+          <path d="M695,34 C682,70 682,108 695,130 C708,108 708,70 695,34 Z" />
+          <path d="M745,34 C732,70 732,108 745,130 C758,108 758,70 745,34 Z" />
+          <path d="M795,30 C782,66 782,104 795,126 C808,104 808,66 795,30 Z" />
+          <path d="M845,24 C832,60 832,98 845,120 C858,98 858,60 845,24 Z" />
+
+          <path d="M945,28 C932,64 932,102 945,124 C958,102 958,64 945,28 Z" />
+          <path d="M995,34 C982,70 982,108 995,130 C1008,108 1008,70 995,34 Z" />
+          <path d="M1045,34 C1032,70 1032,108 1045,130 C1058,108 1058,70 1045,34 Z" />
+          <path d="M1095,28 C1082,64 1082,102 1095,124 C1108,102 1108,64 1095,28 Z" />
+          <path d="M1145,22 C1132,58 1132,96 1145,118 C1158,96 1158,58 1145,22 Z" />
+        </g>
+
+        <!-- Leaf Center Veins -->
+        <g stroke="#7CA57F" stroke-width="1" opacity="0.7">
+          <line x1="55" y1="30" x2="55" y2="108" />
+          <line x1="155" y1="42" x2="155" y2="120" />
+          <line x1="255" y1="36" x2="255" y2="114" />
+          <line x1="405" y1="38" x2="405" y2="116" />
+          <line x1="505" y1="42" x2="505" y2="120" />
+          <line x1="695" y1="42" x2="695" y2="120" />
+          <line x1="795" y1="38" x2="795" y2="116" />
+          <line x1="945" y1="36" x2="945" y2="114" />
+          <line x1="1045" y1="42" x2="1045" y2="120" />
+          <line x1="1145" y1="30" x2="1145" y2="108" />
+        </g>
+
+        <!-- Marigold & Jasmine Clusters Along Toran -->
+        <g>
+          <circle cx="80" cy="24" r="10" fill="#E39A27" />
+          <circle cx="80" cy="24" r="5" fill="#F6C85F" />
+          <circle cx="180" cy="34" r="11" fill="#D97E1F" />
+          <circle cx="180" cy="34" r="5.5" fill="#F6C85F" />
+          <circle cx="280" cy="24" r="9" fill="#FFF8E9" stroke="#BD9550" stroke-width="1.2" />
+          <circle cx="380" cy="28" r="10" fill="#E39A27" />
+          <circle cx="480" cy="34" r="11" fill="#D97E1F" />
+          <circle cx="580" cy="24" r="9" fill="#FFF8E9" stroke="#BD9550" stroke-width="1.2" />
+          <circle cx="620" cy="24" r="9" fill="#FFF8E9" stroke="#BD9550" stroke-width="1.2" />
+          <circle cx="720" cy="34" r="11" fill="#D97E1F" />
+          <circle cx="820" cy="28" r="10" fill="#E39A27" />
+          <circle cx="920" cy="24" r="9" fill="#FFF8E9" stroke="#BD9550" stroke-width="1.2" />
+          <circle cx="1020" cy="34" r="11" fill="#D97E1F" />
+          <circle cx="1120" cy="24" r="10" fill="#E39A27" />
+        </g>
+
+        <!-- Hanging Brass Temple Bells -->
+        <g class="toran-bell toran-bell-left">
+          <line x1="305" y1="20" x2="305" y2="74" stroke="#BD9550" stroke-width="2.5" />
+          <circle cx="305" cy="46" r="5" fill="#FFF8E9" />
+          <circle cx="305" cy="60" r="6" fill="#E39A27" />
+          <path d="M291,110 C292,84 298,74 305,74 C312,74 318,84 319,110 L325,118 L285,118 Z" fill="url(#brassBellGrad)" stroke="#704F1B" stroke-width="1.2" />
+          <circle cx="305" cy="122" r="4.5" fill="#8A672C" />
+        </g>
+
+        <g class="toran-bell toran-bell-center">
+          <line x1="600" y1="22" x2="600" y2="86" stroke="#BD9550" stroke-width="2.8" />
+          <circle cx="600" cy="46" r="5.5" fill="#FFF8E9" />
+          <circle cx="600" cy="64" r="7" fill="#D97E1F" />
+          <path d="M582,126 C583,97 591,86 600,86 C609,86 617,97 618,126 L625,135 L575,135 Z" fill="url(#brassBellGrad)" stroke="#704F1B" stroke-width="1.3" />
+          <circle cx="600" cy="140" r="5" fill="#8A672C" />
+        </g>
+
+        <g class="toran-bell toran-bell-right">
+          <line x1="895" y1="20" x2="895" y2="74" stroke="#BD9550" stroke-width="2.5" />
+          <circle cx="895" cy="46" r="5" fill="#FFF8E9" />
+          <circle cx="895" cy="60" r="6" fill="#E39A27" />
+          <path d="M881,110 C882,84 888,74 895,74 C902,74 908,84 909,110 L915,118 L875,118 Z" fill="url(#brassBellGrad)" stroke="#704F1B" stroke-width="1.2" />
+          <circle cx="895" cy="122" r="4.5" fill="#8A672C" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Left & Right Traditional Maroon Silk Curtains -->
+    <div class="curtain-panel curtain-left" aria-hidden="true">
+      <div class="curtain-zari-edge"></div>
+    </div>
+    <div class="curtain-panel curtain-right" aria-hidden="true">
+      <div class="curtain-zari-edge"></div>
+    </div>
+
+    <!-- Center Invitation Crest & Open Button -->
+    <div class="curtain-center">
+      <div class="curtain-crest">
+        <!-- Ornamental Temple Lotus Emblem -->
+        <svg class="crest-emblem" viewBox="0 0 120 64" width="110" height="58" aria-hidden="true">
+          <path d="M10 48 Q60 12 110 48" fill="none" stroke="#BD9550" stroke-width="1.6" />
+          <path d="M26 50 Q60 22 94 50" fill="none" stroke="#BD9550" stroke-width="1" opacity="0.7" />
+          <path d="M60 10 C66 22 70 30 70 39 A10 10 0 1 1 50 39 C50 30 54 22 60 10 Z" fill="#BD9550" />
+          <path d="M40 40 C48 40 53 45 55 51 C46 51 40 46 40 40 Z" fill="#E5C583" />
+          <path d="M80 40 C72 40 67 45 65 51 C74 51 80 46 80 40 Z" fill="#E5C583" />
+          <circle cx="60" cy="54" r="2.5" fill="#FFF8E9" />
+        </svg>
+
+        <p class="curtain-kicker" data-i18n="curtainKicker">Shubh Vivaha Nischay</p>
+        <h1 id="curtain-title" class="curtain-title" data-i18n="curtainTitle">
+          Mugili Engagement
+        </h1>
+        <p class="curtain-couple">Akhila &amp; Aniketh</p>
+        <p class="curtain-date" data-i18n="curtainDate">4 January 2027 · 11:00 AM IST</p>
+
+        <button type="button" id="open-invitation-btn" class="open-seal-btn">
+          <span class="seal-ring" aria-hidden="true"></span>
+          <span class="seal-text" data-i18n="openBtn">Open Invitation</span>
+        </button>
+
+        <p class="curtain-hint" data-i18n="curtainHint">Tap to unveil the invitation</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN INVITATION PATRIKA
+       ========================================================= -->
+  <main id="invitation-page" class="invitation-page">
+    <div class="patrika-shell">
+      <!-- Ornamental Zari Border Frame -->
+      <div class="patrika-border-outer" aria-hidden="true"></div>
+      <div class="patrika-border-inner" aria-hidden="true"></div>
+
+      <!-- Persistent Top Mango Leaf & Jasmine Toran inside the Patrika -->
+      <div class="hero-toran" aria-hidden="true">
+        <svg viewBox="0 0 960 95" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,12 Q160,34 320,14 T640,14 T960,12" fill="none" stroke="#BD9550" stroke-width="3" />
+          <g fill="#3D6242" stroke="#29462D" stroke-width="0.9">
+            <path d="M60,16 C50,42 50,68 60,84 C70,68 70,42 60,16 Z" />
+            <path d="M110,22 C100,48 100,74 110,90 C120,74 120,48 110,22 Z" />
+            <path d="M160,24 C150,50 150,76 160,92 C170,76 170,50 160,24 Z" />
+            <path d="M210,22 C200,48 200,74 210,90 C220,74 220,48 210,22 Z" />
+            <path d="M260,18 C250,44 250,70 260,86 C270,70 270,44 260,18 Z" />
+
+            <path d="M360,16 C350,42 350,68 360,84 C370,68 370,42 360,16 Z" />
+            <path d="M410,22 C400,48 400,74 410,90 C420,74 420,48 410,22 Z" />
+            <path d="M480,22 C470,48 470,74 480,90 C490,74 490,48 480,22 Z" />
+            <path d="M550,22 C540,48 540,74 550,90 C560,74 560,48 550,22 Z" />
+            <path d="M600,16 C590,42 590,68 600,84 C610,68 610,42 600,16 Z" />
+
+            <path d="M700,18 C690,44 690,70 700,86 C710,70 710,44 700,18 Z" />
+            <path d="M750,22 C740,48 740,74 750,90 C760,74 760,48 750,22 Z" />
+            <path d="M800,24 C790,50 790,76 800,92 C810,76 810,50 800,24 Z" />
+            <path d="M850,22 C840,48 840,74 850,90 C860,74 860,48 850,22 Z" />
+            <path d="M900,16 C890,42 890,68 900,84 C910,68 910,42 900,16 Z" />
+          </g>
+          <!-- Marigold & Jasmine accents -->
+          <circle cx="85" cy="18" r="6.5" fill="#E39A27" />
+          <circle cx="185" cy="23" r="7" fill="#D97E1F" />
+          <circle cx="310" cy="14" r="6" fill="#FFF8E9" stroke="#BD9550" stroke-width="1.2" />
+          <circle cx="445" cy="22" r="7" fill="#E39A27" />
+          <circle cx="515" cy="22" r="7" fill="#E39A27" />
+          <circle cx="650" cy="14" r="6" fill="#FFF8E9" stroke="#BD9550" stroke-width="1.2" />
+          <circle cx="775" cy="23" r="7" fill="#D97E1F" />
+          <circle cx="875" cy="18" r="6.5" fill="#E39A27" />
+        </svg>
+      </div>
+
+      <!-- SECTION 1: WELCOME -->
+      <header id="welcome" class="section welcome-section reveal">
+        <!-- Auspicious Brass Deepam & Temple Crest -->
+        <div class="auspicious-header">
+          <div class="deepam-lamp" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+              <path class="lamp-flame" d="M32 6 C37 15 39 20 35 26 C33 28 31 28 29 26 C25 20 27 15 32 6 Z" fill="#E89E2A" />
+              <path d="M32 13 C34 18 35 21 33 24 C32 25 32 25 31 24 C29 21 30 18 32 13 Z" fill="#FFF3B8" />
+              <path d="M16 30 Q32 37 48 30 L42 40 Q32 44 22 40 Z" fill="#BD9550" stroke="#7A5A24" stroke-width="1.2" />
+              <rect x="29" y="40" width="6" height="10" fill="#A57D39" />
+              <path d="M18 54 Q32 48 46 54 L49 57 L15 57 Z" fill="#BD9550" stroke="#7A5A24" stroke-width="1.2" />
+            </svg>
+          </div>
+          <p class="auspicious-mantra" data-i18n="auspiciousMantra">|| Shree Ganeshaya Namah ||</p>
+        </div>
+
+        <h1 class="welcome-heading" data-i18n="welcomeTitle">
+          Welcome to Mugili's Engagement
+        </h1>
+
+        <p class="welcome-subtext" data-i18n="welcomeSubtitle">
+          With the blessings of elders and the warmth of our loved ones, we joyfully invite you to witness the sacred beginning of a lifelong bond.
+        </p>
+
+        <!-- Ornamental Lotus Divider -->
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-lotus" viewBox="0 0 48 28" width="42" height="24">
+            <path d="M24 3 C28 11 30 17 24 23 C18 17 20 11 24 3 Z" fill="#BD9550" />
+            <path d="M11 16 C17 15 21 19 22 24 C15 24 11 21 11 16 Z" fill="#BD9550" opacity="0.85" />
+            <path d="M37 16 C31 15 27 19 26 24 C33 24 37 21 37 16 Z" fill="#BD9550" opacity="0.85" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+      </header>
+
+      <!-- SECTION 2: COUPLE CENTERPIECE -->
+      <section id="couple" class="section couple-section reveal" aria-labelledby="couple-heading">
+        <p class="section-eyebrow" id="couple-heading" data-i18n="coupleEyebrow">
+          The Betrothed Couple
+        </p>
+
+        <!-- Ornamental Gold Temple Arch Frame for Existing Illustration -->
+        <figure class="couple-frame-wrap">
+          <div class="couple-arch-frame">
+            <!-- Decorative Corner Brass/Lotus Flourishes -->
+            <span class="frame-corner corner-tl" aria-hidden="true"></span>
+            <span class="frame-corner corner-tr" aria-hidden="true"></span>
+            <span class="frame-corner corner-bl" aria-hidden="true"></span>
+            <span class="frame-corner corner-br" aria-hidden="true"></span>
+
+            <div class="couple-image-mat">
+              <img
+                id="couple-illustration"
+                src="assets/images/akhila-aniketh-illustration.png"
+                alt="Traditional South Indian illustration of Akhila and Aniketh standing beneath an ornamental temple arch with mango leaves and jasmine garlands"
+                width="935"
+                height="1024"
+                loading="eager"
+                decoding="async"
+              />
+              <div id="couple-image-fallback" class="image-fallback" hidden>
+                <p data-i18n="imageFallback">Couple Illustration: Akhila &amp; Aniketh</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="couple-caption" data-i18n="coupleCaption">
+            Two hearts united in grace, tradition, and love
+          </figcaption>
+        </figure>
+
+        <!-- Bride & Groom Names & Lineage -->
+        <div class="couple-names-grid">
+          <article class="person-plaque">
+            <span class="person-role" data-i18n="brideLabel">Bride</span>
+            <h2 class="person-name">Akhila</h2>
+            <p class="person-lineage" data-i18n="brideLineage">
+              D/O Mr. Nagurao and Mrs. Laxmi Bai.
+            </p>
+          </article>
+
+          <div class="couple-union-emblem" aria-hidden="true">
+            <span class="union-line"></span>
+            <span class="union-heart">♥</span>
+            <span class="union-line"></span>
+          </div>
+
+          <article class="person-plaque">
+            <span class="person-role" data-i18n="groomLabel">Groom</span>
+            <h2 class="person-name">Aniketh</h2>
+            <p class="person-lineage" data-i18n="groomLineage">
+              S/O Mr. Laxman and Mrs. Anitha.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MUHURTHAM & COUNTDOWN TIMER -->
+      <section id="countdown-section" class="section countdown-section reveal" aria-labelledby="muhurtham-heading">
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-lotus" viewBox="0 0 48 28" width="42" height="24">
+            <path d="M24 3 C28 11 30 17 24 23 C18 17 20 11 24 3 Z" fill="#BD9550" />
+            <path d="M11 16 C17 15 21 19 22 24 C15 24 11 21 11 16 Z" fill="#BD9550" opacity="0.85" />
+            <path d="M37 16 C31 15 27 19 26 24 C33 24 37 21 37 16 Z" fill="#BD9550" opacity="0.85" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="section-eyebrow" data-i18n="muhurthamEyebrow">Auspicious Moment</p>
+        <h2 id="muhurtham-heading" class="section-heading" data-i18n="muhurthamHeading">
+          Engagement Muhurtham
+        </h2>
+
+        <div class="muhurtham-details">
+          <p class="muhurtham-date" data-i18n="muhurthamDate">Monday, 4 January 2027</p>
+          <p class="muhurtham-time" data-i18n="muhurthamTime">Muhurtham: 11:00 AM IST</p>
+        </div>
+
+        <!-- Live Countdown Plaques -->
+        <div id="countdown-grid" class="countdown-grid" role="timer" aria-live="off">
+          <div class="time-arch">
+            <span id="cd-days" class="time-value">00</span>
+            <span class="time-label" data-i18n="cdDays">Days</span>
+          </div>
+          <div class="time-arch">
+            <span id="cd-hours" class="time-value">00</span>
+            <span class="time-label" data-i18n="cdHours">Hours</span>
+          </div>
+          <div class="time-arch">
+            <span id="cd-minutes" class="time-value">00</span>
+            <span class="time-label" data-i18n="cdMinutes">Minutes</span>
+          </div>
+          <div class="time-arch">
+            <span id="cd-seconds" class="time-value">00</span>
+            <span class="time-label" data-i18n="cdSeconds">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Celebration Message when Countdown reaches zero -->
+        <div id="countdown-celebration" class="celebration-banner" hidden aria-live="polite">
+          <p class="celebration-text" data-i18n="countdownCelebration">
+            Shubh Muhurtham! The engagement celebration of Akhila &amp; Aniketh has begun!
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: VENUE & GOOGLE MAPS -->
+      <section id="venue" class="section venue-section reveal" aria-labelledby="venue-heading">
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-bell" viewBox="0 0 36 36" width="32" height="32">
+            <line x1="18" y1="2" x2="18" y2="9" stroke="#BD9550" stroke-width="2" />
+            <path d="M10 25 C11 14 14 9 18 9 C22 9 25 14 26 25 L29 29 L7 29 Z" fill="#BD9550" />
+            <circle cx="18" cy="31" r="2.3" fill="#641F2B" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="section-eyebrow" data-i18n="venueEyebrow">Celebration Venue</p>
+        <h2 id="venue-heading" class="section-heading" data-i18n="venueHeading">
+          Where We Gather
+        </h2>
+
+        <div class="venue-arch-box">
+          <p class="venue-address">Yeddur Potpaly (B), Nirmal, Telangana.</p>
+          <p class="venue-note" data-i18n="venueNote">
+            We eagerly await your graceful presence at the ceremony.
+          </p>
+
+          <a
+            id="directions-btn"
+            class="btn-traditional btn-primary"
+            href="https://maps.app.goo.gl/NVNsaS8TnKNhTGHUA?g_st=aw"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span data-i18n="getDirections">Get Directions</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 5: FAMILY INVITATION -->
+      <section id="family" class="section family-section reveal" aria-labelledby="family-heading">
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-lotus" viewBox="0 0 48 28" width="42" height="24">
+            <path d="M24 3 C28 11 30 17 24 23 C18 17 20 11 24 3 Z" fill="#BD9550" />
+            <path d="M11 16 C17 15 21 19 22 24 C15 24 11 21 11 16 Z" fill="#BD9550" opacity="0.85" />
+            <path d="M37 16 C31 15 27 19 26 24 C33 24 37 21 37 16 Z" fill="#BD9550" opacity="0.85" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="section-eyebrow" data-i18n="familyEyebrow">With Warm Regards</p>
+        <h2 id="family-heading" class="section-heading" data-i18n="familyHeading">
+          Our Family Invites You
+        </h2>
+
+        <div class="family-patrika-block">
+          <!-- Invited By -->
+          <div class="family-group">
+            <h3 class="family-subheading" data-i18n="invitedByHeading">Invited by</h3>
+            <ul class="family-list family-couples">
+              <li>Mr. Nagurao &amp; Mrs. Laxmi Bai</li>
+              <li>Mr. Kamanna &amp; Mrs. Rekha</li>
+              <li>Mr. Gangadhar &amp; Mrs. Akshaya</li>
+              <li>Mr. Sainath &amp; Mrs. Usha</li>
+            </ul>
+          </div>
+
+          <div class="mini-ornament" aria-hidden="true">✦ ❖ ✦</div>
+
+          <!-- Brothers & Sister -->
+          <div class="family-siblings-row">
+            <div class="family-group">
+              <h3 class="family-subheading" data-i18n="brothersHeading">Brothers</h3>
+              <ul class="family-inline-list">
+                <li>Shiva</li>
+                <li>Eshwar</li>
+                <li>Sandeep</li>
+                <li>Ajay</li>
+                <li>Omkar</li>
+                <li>Abhi</li>
+              </ul>
+            </div>
+
+            <div class="family-group">
+              <h3 class="family-subheading" data-i18n="sisterHeading">Sister</h3>
+              <ul class="family-inline-list">
+                <li>Adhivitha</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mini-ornament" aria-hidden="true">✦ ❖ ✦</div>
+
+          <!-- Grandparents -->
+          <div class="family-group">
+            <h3 class="family-subheading" data-i18n="grandparentsHeading">Grandparents</h3>
+            <ul class="family-list family-elders">
+              <li>Mr. Madharao</li>
+              <li>Mrs. Leat Sri Lakshmi Bai</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: RSVP & SHARE INVITATION -->
+      <section id="rsvp" class="section rsvp-section reveal" aria-labelledby="rsvp-heading">
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-lotus" viewBox="0 0 48 28" width="42" height="24">
+            <path d="M24 3 C28 11 30 17 24 23 C18 17 20 11 24 3 Z" fill="#BD9550" />
+            <path d="M11 16 C17 15 21 19 22 24 C15 24 11 21 11 16 Z" fill="#BD9550" opacity="0.85" />
+            <path d="M37 16 C31 15 27 19 26 24 C33 24 37 21 37 16 Z" fill="#BD9550" opacity="0.85" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="section-eyebrow" data-i18n="rsvpEyebrow">Confirm &amp; Share</p>
+        <h2 id="rsvp-heading" class="section-heading" data-i18n="rsvpHeading">
+          RSVP &amp; Blessings
+        </h2>
+
+        <p class="rsvp-desc" data-i18n="rsvpDescription">
+          Kindly let us know of your presence. Both families can be contacted at +91 96521 73474.
+        </p>
+
+        <div class="rsvp-actions">
+          <a
+            id="rsvp-whatsapp-btn"
+            class="btn-traditional btn-primary"
+            href="https://wa.me/919652173474"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+              <path d="M12.03 2a10 10 0 0 0-8.61 15.08L2 22l5.06-1.33A10 10 0 1 0 12.03 2Zm5.82 14.12c-.25.7-1.44 1.33-2 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.08.93 2.23.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.22.58.35.07.13.07.73-.18 1.43Z" />
+            </svg>
+            <span data-i18n="rsvpBtn">RSVP via WhatsApp</span>
+          </a>
+
+          <button type="button" id="share-btn" class="btn-traditional btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span data-i18n="shareBtn">Share Invitation</span>
+          </button>
+        </div>
+
+        <p class="contact-line">
+          <span data-i18n="contactLabel">Family Contact:</span>
+          <a href="tel:+919652173474" class="contact-tel">+91 96521 73474</a>
+        </p>
+      </section>
+
+      <!-- SECTION 7: CLOSING BLESSING -->
+      <footer id="closing" class="section closing-section reveal">
+        <div class="ornament-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-lotus" viewBox="0 0 48 28" width="42" height="24">
+            <path d="M24 3 C28 11 30 17 24 23 C18 17 20 11 24 3 Z" fill="#BD9550" />
+            <path d="M11 16 C17 15 21 19 22 24 C15 24 11 21 11 16 Z" fill="#BD9550" opacity="0.85" />
+            <path d="M37 16 C31 15 27 19 26 24 C33 24 37 21 37 16 Z" fill="#BD9550" opacity="0.85" />
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <blockquote class="closing-quote" data-i18n="closingQuote">
+          Your presence and blessings will make our celebration even more special.
+        </blockquote>
+
+        <p class="closing-monogram">Akhila <span class="monogram-heart">♥</span> Aniketh</p>
+        <p class="closing-date">04 · 01 · 2027</p>
+        <p class="closing-signoff" data-i18n="closingSignoff">
+          With love and blessings, the Mugili family.
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
